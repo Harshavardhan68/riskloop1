@@ -43,15 +43,6 @@
 
       <div class="header-nav">
         <nav class="nav-tabs" id="mainNav">
-          <a href="#home" class="nav-tab">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
-            <span>Home</span>
-          </a>
-          <a href="#market" class="nav-tab">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-            <span>Market</span>
-          </a>
-          
           <!-- Calculator Dropdown -->
           <div class="nav-dropdown" id="calculatorDropdown">
             <button class="nav-tab nav-tab-dropdown" id="calculatorDropdownBtn">
@@ -68,9 +59,21 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
                 <span>F&O</span>
               </a>
+              <a href="#calculator-forex" class="dropdown-item" data-calc-type="forex">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>Forex</span>
+              </a>
+              <a href="#calculator-crypto" class="dropdown-item" data-calc-type="crypto">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.139-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"/></svg>
+                <span>Crypto</span>
+              </a>
             </div>
           </div>
-          
+
+          <a href="#market" class="nav-tab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span>Market</span>
+          </a>
           <a href="#strategies" class="nav-tab">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
             <span>Strategies</span>
@@ -119,6 +122,112 @@
         <h1 class="page-title">Market Overview</h1>
         <p class="page-subtitle">Real-time market status, news, and F&O updates</p>
       </div>
+
+      <!-- Market Sessions Timeline -->
+      <section class="market-section" id="sessionTimelineSection">
+        <div class="section-header">
+          <h2 class="section-heading">Market Sessions</h2>
+          <div class="mst-header-right">
+            <span class="mst-clock" id="mstClock">—</span>
+            <span class="mst-date"  id="mstDate">—</span>
+          </div>
+        </div>
+
+        <!-- Timeline card -->
+        <div class="mst-card" id="mstCard">
+
+          <!-- Scrollable inner wrapper (enables horizontal scroll on narrow screens) -->
+          <div class="mst-scroll-wrap" id="mstScrollWrap">
+
+            <!-- Time axis -->
+            <div class="mst-axis-row" id="mstAxisRow">
+              <div class="mst-label-col"></div><!-- spacer for row labels -->
+              <div class="mst-axis" id="mstAxis"></div>
+            </div>
+
+            <!-- Session rows (built by JS) -->
+            <div class="mst-rows" id="mstRows"></div>
+
+            <!-- Current-time needle (absolute inside scroll-wrap) -->
+            <div class="mst-needle" id="mstNeedle" hidden>
+              <div class="mst-needle-dot"></div>
+              <div class="mst-needle-line"></div>
+              <div class="mst-needle-label">Current Time</div>
+            </div>
+
+          </div><!-- /.mst-scroll-wrap -->
+
+          <!-- Non-trading day banner -->
+          <div class="mst-closed-banner" id="mstClosedBanner" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <div>
+              <div class="mst-closed-title" id="mstClosedTitle">Market Closed</div>
+              <div class="mst-closed-sub"   id="mstClosedSub"></div>
+            </div>
+          </div>
+
+        </div><!-- /.mst-card -->
+
+        <!-- Tooltip (shared, positioned by JS) -->
+        <div class="mst-tooltip" id="mstTooltip" hidden>
+          <div class="mst-tip-header">
+            <span class="mst-tip-name" id="mstTipName">—</span>
+            <span class="mst-tip-badge" id="mstTipBadge">—</span>
+          </div>
+          <div class="mst-tip-grid">
+            <span class="mst-tip-lbl">Opens</span>   <span id="mstTipOpen">—</span>
+            <span class="mst-tip-lbl">Closes</span>  <span id="mstTipClose">—</span>
+            <span class="mst-tip-lbl" id="mstTipCdLbl">—</span><span id="mstTipCd">—</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Forex Market Sessions Timeline -->
+      <section class="market-section" id="fxSessionSection">
+        <div class="section-header">
+          <h2 class="section-heading">Forex Sessions</h2>
+          <div class="mst-header-right">
+            <span class="fxt-clock" id="fxtClock">—</span>
+            <span class="mst-date"  id="fxtDate">UTC</span>
+          </div>
+        </div>
+
+        <div class="fxt-card" id="fxtCard">
+          <div class="fxt-scroll-wrap" id="fxtScrollWrap">
+
+            <!-- Time axis (24 h UTC) -->
+            <div class="fxt-axis-row">
+              <div class="fxt-label-col"></div>
+              <div class="fxt-axis" id="fxtAxis"></div>
+            </div>
+
+            <!-- Session rows — built by JS -->
+            <div class="fxt-rows" id="fxtRows"></div>
+
+            <!-- Current-time needle -->
+            <div class="fxt-needle" id="fxtNeedle" hidden>
+              <div class="fxt-needle-dot"></div>
+              <div class="fxt-needle-line"></div>
+              <div class="fxt-needle-label">Current Time</div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Shared tooltip -->
+        <div class="fxt-tooltip" id="fxtTooltip" hidden>
+          <div class="fxt-tip-header">
+            <span class="fxt-tip-name"  id="fxtTipName">—</span>
+            <span class="fxt-tip-badge" id="fxtTipBadge">—</span>
+          </div>
+          <div class="fxt-tip-grid">
+            <span class="fxt-tip-lbl">Opens (UTC)</span><span id="fxtTipOpen">—</span>
+            <span class="fxt-tip-lbl">Closes (UTC)</span><span id="fxtTipClose">—</span>
+            <span class="fxt-tip-lbl" id="fxtTipCdLbl">—</span><span id="fxtTipCd">—</span>
+          </div>
+        </div>
+      </section>
 
       <!-- Market Status Section -->
       <section class="market-section">
@@ -548,6 +657,141 @@
           <div id="ticketContainer"></div>
         </section>
       </main>
+
+      <!-- Forex Calculator -->
+      <main class="layout calculator-content" id="forexCalculator" hidden>
+        <section class="panel input-panel" aria-labelledby="forex-ticket-title">
+          <h2 id="forex-ticket-title" class="panel-title">Order Ticket</h2>
+          <p class="panel-sub">Fill in your trade parameters for forex position sizing.</p>
+
+          <div class="field" id="forexInstrumentField">
+            <label for="forex-instrument-search" class="field-label">Pair / Instrument <span class="req">*</span></label>
+            <div class="combo" id="forexComboWrap">
+              <svg class="combo-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <input id="forex-instrument-search" role="combobox" aria-expanded="false" aria-controls="forex-instrument-listbox" aria-autocomplete="list" autocomplete="off" placeholder="Search EURUSD, XAUUSD, NAS100…" class="combo-input" />
+              <span class="combo-badge" id="forexComboBadge" hidden></span>
+              <svg class="combo-chevron" id="forexComboChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+            <ul id="forex-instrument-listbox" role="listbox" class="combo-list" hidden></ul>
+            <p class="field-error-msg" id="forex-instrument-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="forex-account-size" class="field-label">Account size <span class="req">*</span></label>
+            <div class="num-wrap" id="forexAccountWrap">
+              <span class="num-affix">$</span>
+              <input id="forex-account-size" type="number" inputmode="decimal" min="0" step="any" placeholder="10,000" class="num-input" />
+            </div>
+            <p class="field-error-msg" id="forex-account-size-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="forex-risk-pct" class="field-label">Risk percentage <span class="req">*</span></label>
+            <div class="num-wrap" id="forexRiskWrap">
+              <input id="forex-risk-pct" type="number" inputmode="decimal" min="0" step="0.1" placeholder="1" class="num-input" />
+              <span class="num-affix num-affix-right">%</span>
+            </div>
+            <p class="field-error-msg" id="forex-risk-pct-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="forex-stop-loss" class="field-label">Stop-loss (pips / points) <span class="req">*</span></label>
+            <div class="num-wrap" id="forexStopWrap">
+              <input id="forex-stop-loss" type="number" inputmode="decimal" min="0" step="any" placeholder="20" class="num-input" />
+              <span class="num-affix num-affix-right">pts</span>
+            </div>
+            <p class="field-error-msg" id="forex-stop-loss-error" role="alert" hidden></p>
+          </div>
+
+          <div class="button-row">
+            <button class="btn-primary" id="forexCalcBtn">Calculate size</button>
+            <button class="btn-ghost" id="forexResetBtn">Reset</button>
+          </div>
+
+          <p class="hint" id="forexHint" hidden>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span id="forexHintText"></span>
+          </p>
+        </section>
+
+        <section class="panel result-panel" aria-live="polite" aria-labelledby="forex-result-title">
+          <h2 id="forex-result-title" class="panel-title">Position Summary</h2>
+          <p class="panel-sub">Your calculated forex position size.</p>
+          <div class="empty-state" id="forexEmptyState">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            <p>Fill the order ticket and press <b>Calculate size</b> to see your sized position here.</p>
+          </div>
+          <div id="forexTicketContainer"></div>
+        </section>
+      </main>
+
+      <!-- Crypto Calculator -->
+      <main class="layout calculator-content" id="cryptoCalculator" hidden>
+        <section class="panel input-panel" aria-labelledby="crypto-ticket-title">
+          <h2 id="crypto-ticket-title" class="panel-title">Order Ticket</h2>
+          <p class="panel-sub">Fill in your trade parameters for crypto position sizing.</p>
+
+          <div class="field" id="cryptoInstrumentField">
+            <label for="crypto-instrument-search" class="field-label">Crypto Pair <span class="req">*</span></label>
+            <div class="combo" id="cryptoComboWrap">
+              <svg class="combo-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <input id="crypto-instrument-search" role="combobox" aria-expanded="false" aria-controls="crypto-instrument-listbox" aria-autocomplete="list" autocomplete="off" placeholder="Search BTCUSD, ETHUSD, SOLUSD…" class="combo-input" />
+              <span class="combo-badge" id="cryptoComboBadge" hidden></span>
+              <svg class="combo-chevron" id="cryptoComboChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+            <ul id="crypto-instrument-listbox" role="listbox" class="combo-list" hidden></ul>
+            <p class="field-error-msg" id="crypto-instrument-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="crypto-account-size" class="field-label">Account size <span class="req">*</span></label>
+            <div class="num-wrap" id="cryptoAccountWrap">
+              <span class="num-affix">$</span>
+              <input id="crypto-account-size" type="number" inputmode="decimal" min="0" step="any" placeholder="10,000" class="num-input" />
+            </div>
+            <p class="field-error-msg" id="crypto-account-size-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="crypto-risk-pct" class="field-label">Risk percentage <span class="req">*</span></label>
+            <div class="num-wrap" id="cryptoRiskWrap">
+              <input id="crypto-risk-pct" type="number" inputmode="decimal" min="0" step="0.1" placeholder="1" class="num-input" />
+              <span class="num-affix num-affix-right">%</span>
+            </div>
+            <p class="field-error-msg" id="crypto-risk-pct-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="crypto-stop-loss" class="field-label">Stop-loss ($) <span class="req">*</span></label>
+            <div class="num-wrap" id="cryptoStopWrap">
+              <span class="num-affix">$</span>
+              <input id="crypto-stop-loss" type="number" inputmode="decimal" min="0" step="any" placeholder="500" class="num-input" />
+            </div>
+            <p class="field-error-msg" id="crypto-stop-loss-error" role="alert" hidden></p>
+          </div>
+
+          <div class="button-row">
+            <button class="btn-primary" id="cryptoCalcBtn">Calculate size</button>
+            <button class="btn-ghost" id="cryptoResetBtn">Reset</button>
+          </div>
+
+          <p class="hint" id="cryptoHint" hidden>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span id="cryptoHintText"></span>
+          </p>
+        </section>
+
+        <section class="panel result-panel" aria-live="polite" aria-labelledby="crypto-result-title">
+          <h2 id="crypto-result-title" class="panel-title">Position Summary</h2>
+          <p class="panel-sub">Your calculated crypto position size.</p>
+          <div class="empty-state" id="cryptoEmptyState">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            <p>Fill the order ticket and press <b>Calculate size</b> to see your sized position here.</p>
+          </div>
+          <div id="cryptoTicketContainer"></div>
+        </section>
+      </main>
+
     </div>
 
     <!-- STRATEGIES PAGE -->
@@ -964,33 +1208,27 @@
           <!-- Trade Setup -->
           <div class="jtf-section">
             <label class="jtf-label" for="jtfSetup">Trade Setup <span class="req">*</span></label>
-            <div class="jtf-select-wrap">
-              <select id="jtfSetup" class="jtf-select">
-                <option value="">Select setup…</option>
-                <option value="Breakout">Breakout</option>
-                <option value="Breakdown">Breakdown</option>
-                <option value="Trend Follow">Trend Follow</option>
-                <option value="Mean Reversion">Mean Reversion</option>
-                <option value="Gap Fill">Gap Fill</option>
-                <option value="Support Bounce">Support Bounce</option>
-                <option value="Resistance Reject">Resistance Reject</option>
-                <option value="EMA Crossover">EMA Crossover</option>
-                <option value="Opening Range">Opening Range</option>
-                <option value="Other">Other</option>
-              </select>
-              <svg class="jtf-select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            <div class="jtf-input-wrap">
+              <svg class="jtf-input-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <input id="jtfSetup" class="jtf-input" type="text" placeholder="e.g. Liquidity Sweep, ORB, SMT, FVG…" autocomplete="off" />
             </div>
             <p class="jtf-error" id="jtfSetupErr" hidden></p>
           </div>
 
           <!-- Screenshot upload -->
           <div class="jtf-section">
-            <label class="jtf-label">Screenshot</label>
+            <label class="jtf-label">
+              Screenshot
+              <span class="jtf-ai-badge">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><circle cx="19" cy="5" r="3"/></svg>
+                AI Auto-fill
+              </span>
+            </label>
             <label class="jtf-upload-zone" id="jtfUploadZone" for="jtfScreenshot">
               <div class="jtf-upload-idle" id="jtfUploadIdle">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 <span>Drop image or <u>browse</u></span>
-                <span class="jtf-upload-hint">PNG, JPG, WEBP — max 10 MB</span>
+                <span class="jtf-upload-hint">PNG, JPG, WEBP — AI will auto-fill fields from your chart</span>
               </div>
               <img id="jtfPreviewImg" class="jtf-preview-img" src="" alt="Trade screenshot preview" hidden />
               <input id="jtfScreenshot" type="file" accept="image/*" class="jtf-file-input" tabindex="-1" />
@@ -999,6 +1237,54 @@
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               Remove image
             </button>
+
+            <!-- AI Analysis Banner — states: loading / results / error / poor-quality -->
+            <div class="jtf-ai-banner" id="jtfAiBanner" hidden>
+
+              <!-- Loading state -->
+              <div class="jtf-ai-loading" id="jtfAiLoading" hidden>
+                <div class="jtf-ai-spinner"></div>
+                <div>
+                  <div class="jtf-ai-loading-title">Analysing your chart…</div>
+                  <div class="jtf-ai-loading-sub">Extracting symbol, prices, and trade direction</div>
+                </div>
+              </div>
+
+              <!-- Poor quality state -->
+              <div class="jtf-ai-poor" id="jtfAiPoor" hidden>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <div>
+                  <div class="jtf-ai-poor-title">Screenshot quality too low</div>
+                  <div class="jtf-ai-poor-sub">Upload a clearer chart image for AI auto-fill. Fields left blank for manual entry.</div>
+                </div>
+              </div>
+
+              <!-- Error state -->
+              <div class="jtf-ai-error" id="jtfAiError" hidden>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div>
+                  <div class="jtf-ai-error-title">AI analysis unavailable</div>
+                  <div class="jtf-ai-error-sub" id="jtfAiErrorMsg">Add your Gemini API key to enable auto-fill.</div>
+                </div>
+                <button class="jtf-ai-cfg-btn" id="jtfAiCfgBtn" type="button">Configure</button>
+              </div>
+
+              <!-- Results state -->
+              <div class="jtf-ai-results" id="jtfAiResults" hidden>
+                <div class="jtf-ai-results-header">
+                  <div class="jtf-ai-results-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    AI auto-filled <span id="jtfAiFieldCount">0</span> fields
+                  </div>
+                  <button class="jtf-ai-dismiss" id="jtfAiDismiss" type="button" aria-label="Dismiss AI results">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                </div>
+                <div class="jtf-ai-chips" id="jtfAiChips"></div>
+                <p class="jtf-ai-edit-note">All values are editable — review before saving.</p>
+              </div>
+
+            </div><!-- /#jtfAiBanner -->
           </div>
 
           <!-- Price fields — 2×2 grid -->
@@ -1074,24 +1360,6 @@
             <p class="jtf-error" id="jtfOutcomeErr" hidden></p>
           </div>
 
-          <!-- Instrument type -->
-          <div class="jtf-section">
-            <label class="jtf-label" for="jtfInstrType">Instrument Type</label>
-            <div class="jtf-select-wrap">
-              <select id="jtfInstrType" class="jtf-select">
-                <option value="">Select type…</option>
-                <option value="CE · Weekly">CE · Weekly</option>
-                <option value="CE · Monthly">CE · Monthly</option>
-                <option value="PE · Weekly">PE · Weekly</option>
-                <option value="PE · Monthly">PE · Monthly</option>
-                <option value="Futures">Futures</option>
-                <option value="Stock · Intraday">Stock · Intraday</option>
-                <option value="Stock · CNC">Stock · CNC</option>
-              </select>
-              <svg class="jtf-select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </div>
-          </div>
-
           <!-- Mistakes -->
           <div class="jtf-section">
             <label class="jtf-label" for="jtfMistakes">Mistakes</label>
@@ -1125,6 +1393,34 @@
       </div><!-- /.jtf-body -->
 
     </div><!-- /#journalTradeForm -->
+
+    <!-- AI API Key Config Modal -->
+    <div class="jtf-modal-overlay" id="jtfApiModal" hidden>
+      <div class="jtf-modal">
+        <div class="jtf-modal-header">
+          <h3 class="jtf-modal-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m12 8-4 4 4 4"/><path d="M16 12H8"/></svg>
+            Configure AI Auto-fill
+          </h3>
+          <button class="jtf-modal-close" id="jtfApiModalClose" type="button" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="jtf-modal-body">
+          <p class="jtf-modal-desc">Enter your <strong>Google Gemini API key</strong> to enable AI-powered chart analysis. Your key is stored only in your browser's local storage and never sent anywhere except directly to Google's API.</p>
+          <label class="jtf-label" for="jtfApiKeyInput">Gemini API Key</label>
+          <div class="jtf-input-wrap" style="margin-top:8px;">
+            <svg class="jtf-input-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input id="jtfApiKeyInput" class="jtf-input" type="password" placeholder="AIza…" autocomplete="off" spellcheck="false" />
+          </div>
+          <p class="jtf-hint" style="margin-top:8px;">Get a free key at <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" style="color:var(--accent)">aistudio.google.com</a></p>
+        </div>
+        <div class="jtf-modal-footer">
+          <button class="jtf-save-btn" id="jtfApiSaveBtn" type="button" style="padding:11px 22px;font-size:13px;">Save Key</button>
+          <button class="jbtn-ghost" id="jtfApiCancelBtn" type="button" style="padding:11px 18px;">Cancel</button>
+        </div>
+      </div>
+    </div>
 
     </div><!-- /#journalPage -->
 

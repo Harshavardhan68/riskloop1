@@ -3517,3 +3517,1221 @@ html, body {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+
+/* ============================================================
+   AI AUTO-FILL — Add Trade form
+   Prefix: jtf-ai-  |  modal: jtf-modal-
+   ============================================================ */
+
+/* ── AI badge on the label ── */
+.jtf-ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  background: rgba(224,169,78,0.12);
+  border-radius: 6px;
+  padding: 3px 8px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* ── AI banner container ── */
+.jtf-ai-banner {
+  margin-top: 12px;
+  border-radius: 14px;
+  overflow: hidden;
+  animation: jtfAiIn 0.25s ease;
+}
+
+@keyframes jtfAiIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Loading state ── */
+.jtf-ai-loading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface-2);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: var(--clay-sunken-sm);
+}
+
+.jtf-ai-spinner {
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid rgba(224,169,78,0.2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: jtfSpin 0.75s linear infinite;
+}
+
+@keyframes jtfSpin {
+  to { transform: rotate(360deg); }
+}
+
+.jtf-ai-loading-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.jtf-ai-loading-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* ── Poor quality state ── */
+.jtf-ai-poor {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(224,169,78,0.07);
+  border-radius: 14px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--accent);
+}
+
+.jtf-ai-poor svg { color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+
+.jtf-ai-poor-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.jtf-ai-poor-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ── Error state ── */
+.jtf-ai-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(224,104,90,0.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--danger);
+}
+
+.jtf-ai-error svg { color: var(--danger); flex-shrink: 0; }
+
+.jtf-ai-error-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.jtf-ai-error-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.jtf-ai-cfg-btn {
+  margin-left: auto;
+  flex-shrink: 0;
+  background: var(--surface);
+  border: none;
+  border-radius: 9px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+  box-shadow: var(--clay-raised-sm);
+  transition: transform 0.12s, box-shadow 0.12s;
+  font-family: 'Inter', sans-serif;
+  white-space: nowrap;
+}
+.jtf-ai-cfg-btn:hover  { transform: translateY(-1px); }
+.jtf-ai-cfg-btn:active { box-shadow: var(--clay-sunken-sm); transform: translateY(1px); }
+
+/* ── Results state ── */
+.jtf-ai-results {
+  background: rgba(72,183,154,0.07);
+  border-radius: 14px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--profit);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jtf-ai-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.jtf-ai-results-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--profit);
+}
+
+.jtf-ai-results-title svg { color: var(--profit); }
+
+.jtf-ai-dismiss {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+  display: flex;
+  align-items: center;
+}
+.jtf-ai-dismiss:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+
+/* ── Confidence chips ── */
+.jtf-ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.jtf-ai-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border-radius: 9px;
+  padding: 5px 10px;
+  box-shadow: var(--clay-raised-sm);
+  font-size: 11.5px;
+}
+
+.jtf-ai-chip-label {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.jtf-ai-chip-val {
+  color: var(--text);
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+.jtf-ai-conf {
+  font-size: 10px;
+  font-weight: 700;
+  font-family: 'IBM Plex Mono', monospace;
+  border-radius: 5px;
+  padding: 2px 5px;
+}
+
+.jtf-ai-conf-high { background: rgba(72,183,154,0.15);  color: var(--profit); }
+.jtf-ai-conf-mid  { background: rgba(224,169,78,0.15);  color: var(--accent); }
+.jtf-ai-conf-low  { background: rgba(145,152,180,0.12); color: var(--text-muted); }
+
+.jtf-ai-edit-note {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 0;
+  font-style: italic;
+}
+
+/* ── API key modal ── */
+.jtf-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 8, 20, 0.7);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: jtfOverlayIn 0.2s ease;
+}
+
+@keyframes jtfOverlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.jtf-modal {
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: var(--clay-raised), var(--clay-edge);
+  width: 100%;
+  max-width: 440px;
+  animation: jtfModalIn 0.22s ease;
+  overflow: hidden;
+}
+
+@keyframes jtfModalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+.jtf-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 0;
+}
+
+.jtf-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text);
+}
+
+.jtf-modal-title svg { color: var(--accent); }
+
+.jtf-modal-close {
+  background: var(--surface-2);
+  border: none;
+  border-radius: 9px;
+  padding: 7px;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  box-shadow: var(--clay-raised-sm);
+  transition: color 0.15s;
+}
+.jtf-modal-close:hover { color: var(--text); }
+
+.jtf-modal-body {
+  padding: 20px 24px;
+}
+
+.jtf-modal-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin: 0 0 18px;
+}
+
+.jtf-modal-desc strong { color: var(--text); }
+
+.jtf-modal-footer {
+  display: flex;
+  gap: 10px;
+  padding: 0 24px 22px;
+}
+
+@media (max-width: 480px) {
+  .jtf-modal { border-radius: 20px; }
+  .jtf-modal-header { padding: 18px 18px 0; }
+  .jtf-modal-body   { padding: 16px 18px; }
+  .jtf-modal-footer { padding: 0 18px 18px; }
+  .jtf-ai-error { flex-wrap: wrap; }
+  .jtf-ai-cfg-btn { margin-left: 0; }
+}
+
+
+/* ============================================================
+   STOP-LOSS INFO TOOLTIP  (.sl-info-btn / .sl-tooltip)
+   Used by the Forex & Crypto calculator stop-loss field.
+   ============================================================ */
+
+/* ? icon button */
+.sl-info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  border: none;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  margin-left: 6px;
+  vertical-align: middle;
+  cursor: pointer;
+  color: var(--text-muted);
+  box-shadow: var(--clay-raised-sm);
+  transition: color 0.15s, background 0.15s;
+  flex-shrink: 0;
+  position: relative;
+  top: -1px;
+}
+
+.sl-info-btn:hover,
+.sl-info-btn:focus-visible {
+  color: var(--accent);
+  background: rgba(224,169,78,0.12);
+  outline: none;
+}
+
+/* Tooltip bubble */
+.sl-tooltip {
+  display: none;          /* shown by .sl-tooltip-open below */
+  position: absolute;
+  left: 0;
+  top: calc(100% + 10px);
+  width: 300px;
+  max-width: calc(100vw - 48px);
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: var(--clay-raised), var(--clay-edge);
+  z-index: 200;
+  pointer-events: auto;
+  animation: slTipIn 0.18s ease;
+}
+
+@keyframes slTipIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Caret */
+.sl-tooltip::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 20px;
+  width: 12px;
+  height: 12px;
+  background: var(--surface);
+  transform: rotate(45deg);
+  box-shadow: -2px -2px 4px var(--clay-lo);
+  border-radius: 2px;
+}
+
+/* Show state — toggled by JS on the label wrapper */
+.field-label.sl-tooltip-open .sl-tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Conversion line — bold top line */
+.sl-tooltip-conversion {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.5;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Explanatory note */
+.sl-tooltip-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  font-style: italic;
+}
+
+/* Mobile: anchor tooltip below the full label row */
+@media (max-width: 480px) {
+  .sl-tooltip {
+    width: calc(100vw - 64px);
+    left: 0;
+  }
+}
+
+
+/* ============================================================
+   MARKET SESSIONS TIMELINE  v2  (.mst-*)
+   Full-width horizontal timeline, Forex-Factory style,
+   RiskLoop dark theme.
+   ============================================================ */
+
+/* ── Header row ── */
+.mst-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mst-clock {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 5px 12px;
+  box-shadow: var(--clay-raised-sm);
+  letter-spacing: 0.04em;
+}
+
+.mst-date {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ── Outer card ── */
+.mst-card {
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: var(--clay-raised), var(--clay-edge);
+  padding: 24px 20px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Scrollable inner wrapper ── */
+.mst-scroll-wrap {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-2) transparent;
+  /* min content width keeps bars readable on tiny screens */
+  min-width: 0;
+}
+.mst-scroll-wrap::-webkit-scrollbar { height: 4px; }
+.mst-scroll-wrap::-webkit-scrollbar-thumb { background: var(--surface-2); border-radius: 2px; }
+
+/* Inner content always at least 640px so ticks don't overlap */
+.mst-axis-row,
+.mst-rows { min-width: 640px; }
+
+/* ── Time axis row ── */
+.mst-axis-row {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 6px;
+}
+
+.mst-label-col {
+  width: 130px;
+  flex-shrink: 0;
+}
+
+.mst-axis {
+  flex: 1;
+  position: relative;
+  height: 22px;
+}
+
+.mst-tick {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 10.5px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--text-muted);
+  white-space: nowrap;
+  user-select: none;
+  bottom: 0;
+}
+
+.mst-tick::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 5px;
+  background: var(--border);
+  margin: 3px auto 0;
+}
+
+/* ── Session rows ── */
+.mst-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+
+/* Faint vertical grid lines behind all rows */
+.mst-rows::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  left: 130px;          /* aligns with track start */
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--border) 0,
+    var(--border) 1px,
+    transparent 1px,
+    transparent 14.2857%  /* 100/7 ticks */
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mst-row {
+  display: flex;
+  align-items: center;
+  height: 28px;       /* ↓ from 44px — slimmer, more elegant */
+  position: relative;
+  z-index: 1;
+}
+
+/* Session label on the left */
+.mst-row-lbl {
+  width: 130px;
+  flex-shrink: 0;
+  padding-right: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.01em;
+}
+
+/* Track = the full-width area where the bar lives */
+.mst-track {
+  flex: 1;
+  position: relative;
+  height: 100%;
+}
+
+/* The coloured bar */
+.mst-bar {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 28px;       /* matches row height */
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  cursor: pointer;
+  /* default = closed/inactive style — overridden by open/off modifiers below */
+  background: transparent;
+  border: 1.5px solid rgba(145,152,180,0.22);
+  transition: border-color 0.35s ease, background 0.35s ease,
+              box-shadow 0.35s ease, filter 0.2s ease;
+  z-index: 2;
+}
+
+.mst-bar:hover {
+  filter: brightness(1.15);
+}
+
+/* Open bar — brighter green fill with glow */
+.mst-bar-open {
+  background: rgba(56,210,152,0.32) !important;
+  border-color: #38D298 !important;
+  box-shadow: 0 0 10px rgba(56,210,152,0.22) !important;
+}
+
+/* Closed bar — muted gray fill, still visible */
+.mst-bar-closed {
+  background: rgba(107,114,128,0.45) !important;
+  border-color: rgba(107,114,128,0.3) !important;
+  box-shadow: none !important;
+}
+
+/* Holiday / weekend bar — same gray, slightly dimmer */
+.mst-bar-off {
+  background: rgba(75,85,99,0.4) !important;
+  border-color: rgba(75,85,99,0.25) !important;
+  box-shadow: none !important;
+}
+
+/* Soon (opening within 15 min) — amber tint */
+.mst-bar-soon {
+  background: rgba(245,158,11,0.32) !important;
+  border-color: rgba(245,158,11,0.65) !important;
+  box-shadow: 0 0 8px rgba(245,158,11,0.18) !important;
+}
+
+/* Bar inner text */
+.mst-bar-text {
+  flex: 1;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.02em;
+  padding-left: 10px;
+  padding-right: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Open bar text — brighter */
+.mst-bar-open .mst-bar-text {
+  color: rgba(255,255,255,0.97);
+}
+
+/* Closed/off bar text — readable on gray fill */
+.mst-bar-closed .mst-bar-text,
+.mst-bar-off .mst-bar-text {
+  color: rgba(255,255,255,0.55);
+}
+
+/* Status dot — sits OUTSIDE the bar end, with a 6px gap.
+   Diameter = bar height (28px). Positioned on the track, not inside bar. */
+.mst-dot {
+  position: absolute;
+  /* left is set by JS: bar right edge + 6px gap */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  flex-shrink: 0;
+  transition: background 0.45s ease, box-shadow 0.45s ease;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Status dot colors */
+.mst-dot-open   { background: #38D298; }
+.mst-dot-soon   { background: #F59E0B; }
+.mst-dot-closed { background: var(--danger); }
+.mst-dot-off    { background: #4B5563; }
+
+/* Open — gentle radial pulse */
+.mst-dot-open {
+  box-shadow: 0 0 0 0 rgba(56,210,152,0.6);
+  animation: mstGlowOpen 2.2s ease-in-out infinite;
+}
+@keyframes mstGlowOpen {
+  0%,100% { box-shadow: 0 0 0 0   rgba(56,210,152,0.6); }
+  55%     { box-shadow: 0 0 0 10px rgba(56,210,152,0);  }
+}
+
+/* Soon — amber pulse */
+.mst-dot-soon {
+  box-shadow: 0 0 0 0 rgba(245,158,11,0.55);
+  animation: mstGlowSoon 2.2s ease-in-out infinite;
+}
+@keyframes mstGlowSoon {
+  0%,100% { box-shadow: 0 0 0 0   rgba(245,158,11,0.55); }
+  55%     { box-shadow: 0 0 0 10px rgba(245,158,11,0);   }
+}
+
+/* Closed / holiday — no animation */
+.mst-dot-closed,
+.mst-dot-off { box-shadow: none; animation: none; }
+
+/* ── Current-time needle ── */
+.mst-needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  pointer-events: none;
+  z-index: 10;
+  transition: left 0.6s ease;
+}
+
+.mst-needle-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  margin-left: -4px;
+  margin-top: -4px;
+}
+
+.mst-needle-line {
+  width: 2px;
+  position: absolute;
+  top: 6px;
+  bottom: 20px;
+  background: linear-gradient(to bottom, var(--accent), rgba(224,169,78,0.1));
+  border-radius: 1px;
+  box-shadow: 0 0 6px rgba(224,169,78,0.4);
+}
+
+.mst-needle-label {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9.5px;
+  font-weight: 700;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--accent);
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+/* ── Closed banner ── */
+.mst-closed-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 16px;
+  background: rgba(224,104,90,0.07);
+  border-left: 3px solid var(--danger);
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: var(--text);
+}
+
+.mst-closed-banner svg { color: var(--danger); flex-shrink: 0; margin-top: 2px; }
+
+.mst-closed-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--danger);
+  margin-bottom: 3px;
+}
+
+.mst-closed-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ── Tooltip ── */
+.mst-tooltip {
+  position: absolute;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: var(--clay-raised), var(--clay-edge);
+  z-index: 200;
+  min-width: 210px;
+  pointer-events: none;
+  animation: mstTipIn 0.16s ease;
+}
+@keyframes mstTipIn {
+  from { opacity:0; transform:translateY(5px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.mst-tip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mst-tip-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.mst-tip-badge {
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 7px;
+  padding: 3px 9px;
+}
+.mst-tip-badge-open   { background: rgba(72,183,154,0.15);  color: var(--profit); }
+.mst-tip-badge-soon   { background: rgba(245,158,11,0.15);  color: #F59E0B; }
+.mst-tip-badge-closed { background: rgba(224,104,90,0.12);  color: var(--danger); }
+.mst-tip-badge-off    { background: rgba(75,85,99,0.2);     color: var(--text-muted); }
+
+.mst-tip-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  align-items: center;
+}
+
+.mst-tip-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.mst-tip-grid span:not(.mst-tip-lbl) {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .mst-card { padding: 18px 14px 16px; }
+  .mst-row-lbl { width: 90px; font-size: 11px; }
+  .mst-label-col { width: 90px; }
+  .mst-rows::before { left: 90px; }
+  .mst-row  { height: 24px; }
+  .mst-bar  { height: 24px; border-radius: 6px; }
+  .mst-dot  { width: 24px; height: 24px; }
+  .mst-bar-text { font-size: 10px; }
+}
+
+@media (max-width: 480px) {
+  .mst-row-lbl { width: 72px; font-size: 10px; }
+  .mst-label-col { width: 72px; }
+  .mst-rows::before { left: 72px; }
+  .mst-row  { height: 22px; }
+  .mst-bar  { height: 22px; border-radius: 5px; }
+  .mst-dot  { width: 22px; height: 22px; }
+}
+
+
+/* ============================================================
+   FOREX MARKET SESSIONS TIMELINE  (.fxt-*)
+   24-hour UTC axis — Sydney / Tokyo / London / New York
+   Compact design: 20px bars, 8px gap, dot outside bar end.
+   ============================================================ */
+
+/* Clock badge */
+.fxt-clock {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 5px 12px;
+  box-shadow: var(--clay-raised-sm);
+  letter-spacing: 0.04em;
+}
+
+/* Outer card — 25% shorter padding vs Indian timeline */
+.fxt-card {
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: var(--clay-raised), var(--clay-edge);
+  padding: 18px 18px 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Scroll wrapper */
+.fxt-scroll-wrap {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-2) transparent;
+}
+.fxt-scroll-wrap::-webkit-scrollbar { height: 4px; }
+.fxt-scroll-wrap::-webkit-scrollbar-thumb { background: var(--surface-2); border-radius: 2px; }
+
+.fxt-axis-row,
+.fxt-rows { min-width: 560px; }
+
+/* Axis row */
+.fxt-axis-row {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 4px;
+}
+
+.fxt-label-col {
+  width: 110px;
+  flex-shrink: 0;
+}
+
+.fxt-axis {
+  flex: 1;
+  position: relative;
+  height: 20px;
+}
+
+.fxt-tick {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--text-muted);
+  white-space: nowrap;
+  user-select: none;
+  bottom: 0;
+  opacity: 0.7;
+}
+.fxt-tick::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 4px;
+  background: var(--border);
+  margin: 2px auto 0;
+}
+
+/* Session rows — 40% tighter gap */
+.fxt-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  position: relative;
+}
+
+/* Faint vertical grid lines */
+.fxt-rows::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  left: 110px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--border) 0, var(--border) 1px,
+    transparent 1px, transparent 4.1667%  /* 100/24 hours */
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Single row */
+.fxt-row {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Label column */
+.fxt-row-lbl {
+  width: 110px;
+  flex-shrink: 0;
+  padding-right: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Track */
+.fxt-track {
+  flex: 1;
+  position: relative;
+  height: 100%;
+}
+
+/* Bar — default = closed outline */
+.fxt-bar {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 20px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  cursor: pointer;
+  background: transparent;
+  border: 1.5px solid rgba(145,152,180,0.2);
+  transition: background 0.35s ease, border-color 0.35s ease,
+              box-shadow 0.35s ease;
+  z-index: 2;
+}
+.fxt-bar:hover { filter: brightness(1.15); }
+
+/* Open */
+.fxt-bar-open {
+  background: rgba(56,210,152,0.32) !important;
+  border-color: #38D298 !important;
+  box-shadow: 0 0 9px rgba(56,210,152,0.22) !important;
+}
+/* Soon */
+.fxt-bar-soon {
+  background: rgba(245,158,11,0.32) !important;
+  border-color: rgba(245,158,11,0.65) !important;
+  box-shadow: 0 0 7px rgba(245,158,11,0.18) !important;
+}
+/* Closed — muted gray fill, still visible */
+.fxt-bar-closed {
+  background: rgba(107,114,128,0.45) !important;
+  border-color: rgba(107,114,128,0.3) !important;
+  box-shadow: none !important;
+}
+
+/* Bar text */
+.fxt-bar-text {
+  flex: 1;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.65);
+  padding-left: 8px;
+  padding-right: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+.fxt-bar-open .fxt-bar-text  { color: rgba(255,255,255,0.97); }
+.fxt-bar-closed .fxt-bar-text { color: rgba(255,255,255,0.55); }
+.fxt-bar-soon .fxt-bar-text  { color: rgba(255,255,255,0.95); }
+
+/* Status dot — outside bar, 7px gap, diameter = bar height (20px) */
+.fxt-dot {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+  z-index: 4;
+  pointer-events: none;
+  /* left set by JS */
+}
+
+.fxt-dot-open   { background: #38D298; }
+.fxt-dot-soon   { background: #F59E0B; }
+.fxt-dot-closed { background: var(--danger); box-shadow: none; animation: none; }
+
+.fxt-dot-open {
+  box-shadow: 0 0 0 0 rgba(56,210,152,0.6);
+  animation: fxtGlowOpen 2.2s ease-in-out infinite;
+}
+@keyframes fxtGlowOpen {
+  0%,100% { box-shadow: 0 0 0 0   rgba(56,210,152,0.6); }
+  55%     { box-shadow: 0 0 0 7px rgba(56,210,152,0);   }
+}
+.fxt-dot-soon {
+  box-shadow: 0 0 0 0 rgba(245,158,11,0.55);
+  animation: fxtGlowSoon 2.2s ease-in-out infinite;
+}
+@keyframes fxtGlowSoon {
+  0%,100% { box-shadow: 0 0 0 0   rgba(245,158,11,0.55); }
+  55%     { box-shadow: 0 0 0 7px rgba(245,158,11,0);    }
+}
+
+/* Current-time needle */
+.fxt-needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  pointer-events: none;
+  z-index: 10;
+  transition: left 0.6s ease;
+}
+.fxt-needle-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 7px var(--accent);
+  margin-left: -3px;
+  margin-top: -3px;
+}
+.fxt-needle-line {
+  width: 2px;
+  position: absolute;
+  top: 5px;
+  bottom: 18px;
+  background: linear-gradient(to bottom, var(--accent), rgba(224,169,78,0.08));
+  border-radius: 1px;
+  box-shadow: 0 0 5px rgba(224,169,78,0.35);
+}
+.fxt-needle-label {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  font-weight: 700;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--accent);
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+/* Tooltip */
+.fxt-tooltip {
+  position: absolute;
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: var(--clay-raised), var(--clay-edge);
+  z-index: 200;
+  min-width: 200px;
+  pointer-events: none;
+  animation: fxtTipIn 0.15s ease;
+}
+@keyframes fxtTipIn {
+  from { opacity:0; transform:translateY(4px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.fxt-tip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border);
+}
+.fxt-tip-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+.fxt-tip-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+.fxt-tip-badge-open   { background: rgba(72,183,154,0.15);  color: var(--profit); }
+.fxt-tip-badge-soon   { background: rgba(245,158,11,0.15);  color: #F59E0B; }
+.fxt-tip-badge-closed { background: rgba(224,104,90,0.12);  color: var(--danger); }
+.fxt-tip-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 12px;
+  align-items: center;
+}
+.fxt-tip-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.fxt-tip-grid span:not(.fxt-tip-lbl) {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  color: var(--text);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .fxt-card { padding: 14px 12px; }
+  .fxt-row  { height: 18px; }
+  .fxt-bar  { height: 18px; }
+  .fxt-dot  { width: 18px; height: 18px; }
+  .fxt-row-lbl  { width: 80px; font-size: 10px; }
+  .fxt-label-col { width: 80px; }
+  .fxt-rows::before { left: 80px; }
+}
+@media (max-width: 480px) {
+  .fxt-row-lbl  { width: 62px; font-size: 9.5px; }
+  .fxt-label-col { width: 62px; }
+  .fxt-rows::before { left: 62px; }
+  .fxt-row  { height: 16px; }
+  .fxt-bar  { height: 16px; border-radius: 4px; }
+  .fxt-dot  { width: 16px; height: 16px; }
+}
